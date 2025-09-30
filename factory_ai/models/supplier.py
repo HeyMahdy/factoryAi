@@ -13,4 +13,3 @@ class Supplier(Base):
     location = Column(String, nullable=False)
     lead_time_days = Column(Integer, nullable=False)
 
-    products = relationship("Product", back_populates="supplier")

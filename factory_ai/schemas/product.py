@@ -2,11 +2,14 @@
 from pydantic import BaseModel
 
 class ProductBase(BaseModel):
-    sku: str
+    product_id: int
     name: str
     category: str
-    unit_of_measure: str
-    supplier_id: int
+    stock: int
+    supplier: str
+    cost_price: float
+    selling_price: float
+
 
 class ProductCreate(ProductBase):
     pass

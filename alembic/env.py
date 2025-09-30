@@ -11,7 +11,9 @@ import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from factory_ai.config import Base
-from factory_ai.models import product, supplier  # import all models here
+# Import the actual model classes, not just modules
+from factory_ai.models.product import Product
+from factory_ai.models.supplier import Supplier# import all models here
 
 # this is the Alembic Config object
 config = context.config

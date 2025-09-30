@@ -10,11 +10,14 @@ router = APIRouter(prefix="/products", tags=["Products"])
 @router.post("/", response_model=Product)
 async def create_product(product: ProductCreate, db: AsyncSession = Depends(get_db)):
     db_product = ProductModel(
-        sku=product.sku,
+        product_id=product.product_id,
         name=product.name,
         category=product.category,
-        unit_of_measure=product.unit_of_measure,
-        supplier_id=product.supplier_id
+        stock=product.stock,
+        supplier=product.supplier,
+        cost_price=product.cost_price,
+        selling_price=product.selling_price,
+
     )
     db.add(db_product)
     await db.commit()
